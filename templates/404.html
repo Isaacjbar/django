@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Página no encontrada | Error 404{% endblock %}
+
+{% block meta_description %}Página de error 404. La página que buscas no se encuentra disponible.{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'styles/theme.css' %}">
+<link rel="stylesheet" href="{% static 'styles/error.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="error-page-container">
+    <div class="error-content-wrapper">
+        <div class="error-image-container">
+            <img src="{% static 'assets/404.gif' %}" alt="Ilustración de página no encontrada" class="error-image">
+        </div>
+        <h2 class="error-title">¡Ups! Nos hemos perdido</h2>
+
+        <p class="error-description">
+            La página que estás buscando no existe o ha sido movida.
+            No te preocupes, puedes regresar al inicio y seguir navegando.
+        </p>
+
+        <div class="action-buttons">
+            <a href="/" class="btn btn-primary">Volver al Inicio</a>
+            <a href="/contacto" class="btn btn-secondary">Contactar Soporte</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

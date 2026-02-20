@@ -1,0 +1,8 @@
+.card-container {
+    margin-top: 20px;
+}
+.loading {
+    text-align: center;
+    padding: 20px;
+    display: none;
+}

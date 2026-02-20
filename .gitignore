@@ -1,0 +1,13 @@
+# Django
+*.pyc
+__pycache__/
+.env
+.venv/
+venv/
+
+# ErrorPages
+ErrorPage/settings.py
+
+# OS
+.DS_Store
+Thumbs.db

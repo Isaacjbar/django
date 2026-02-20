@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Error del Servidor | Error 500{% endblock %}
+
+{% block meta_description %}Error interno del servidor 500. Estamos experimentando dificultades técnicas.{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'styles/theme.css' %}">
+<link rel="stylesheet" href="{% static 'styles/error.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="error-page-container">
+    <div class="error-content-wrapper">
+        <div class="error-image-container">
+            <img src="{% static 'assets/500.gif' %}" alt="Error interno del servidor" class="error-image">
+        </div>
+        <h2 class="error-title">Algo salió mal en el servidor</h2>
+
+        <p class="error-description">
+            Tenemos un problema técnico en este momento.
+            Nuestro equipo ya ha sido notificado. Por favor intenta recargar la página en unos minutos.
+        </p>
+
+        <div class="action-buttons">
+            <a href="/" class="btn btn-primary">Ir al Inicio</a>
+            <button onclick="window.location.reload()" class="btn btn-secondary">Recargar Página</button>
+        </div>
+    </div>
+</main>
+{% endblock %}

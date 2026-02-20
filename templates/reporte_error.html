@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Sistema de Reportes de Error{% endblock %}
+
+{% block body_content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Sistema de Reportes de Error</h1>
+
+    <!-- Formulario de Reporte -->
+    <div class="card mb-5">
+        <div class="card-header bg-primary text-white">
+            <h3>Registrar Nuevo Reporte</h3>
+        </div>
+        <div class="card-body">
+            <form id="errorReportForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_titulo" class="form-label">Título</label>
+                    <input type="text" class="form-control" id="id_titulo" name="titulo" maxlength="150" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_descripcion" class="form-label">Descripción</label>
+                    <textarea class="form-control" id="id_descripcion" name="descripcion" rows="4" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_tipo_error" class="form-label">Tipo de Error</label>
+                        <select class="form-select" id="id_tipo_error" name="tipo_error" required>
+                            <option value="">Seleccione...</option>
+                            <option value="400">400 - Bad Request</option>
+                            <option value="401">401 - Unauthorized</option>
+                            <option value="403">403 - Forbidden</option>
+                            <option value="404">404 - Not Found</option>
+                            <option value="500">500 - Internal Server Error</option>
+                            <option value="502">502 - Bad Gateway</option>
+                            <option value="503">503 - Service Unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="id_metodo_http" class="form-label">Método HTTP</label>
+                        <select class="form-select" id="id_metodo_http" name="metodo_http">
+                            <option value="">Seleccione...</option>
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                            <option value="PATCH">PATCH</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_url" class="form-label">URL</label>
+                    <input type="url" class="form-control" id="id_url" name="url" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_ip_cliente" class="form-label">IP Cliente (opcional)</label>
+                    <input type="text" class="form-control" id="id_ip_cliente" name="ip_cliente">
+                </div>
+
+                <div id="messageContainer"></div>
+
+                <button type="submit" class="btn btn-primary">Registrar Reporte</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lista de Reportes -->
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            <h3>Reportes Registrados</h3>
+        </div>
+        <div class="card-body">
+            <div id="reportesList"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Get CSRF token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+
+    // Load reports on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadReports();
+    });
+
+    // Load reports from API AQUIII
+    function loadReports() {
+        fetch('/obtener-reportes/')
+            .then(response => response.json())
+            .then(data => {
+                displayReports(data);
+            })
+            .catch(error => {
+                console.error('Error loading reports:', error);
+            });
+    }
+
+    // Display reports
+    function displayReports(reports) {
+        const container = document.getElementById('reportesList');
+
+        if (reports.length === 0) {
+            container.innerHTML = '<p class="text-muted">No hay reportes registrados.</p>';
+            return;
+        }
+
+        let html = '<div class="row">';
+
+        reports.forEach(report => {
+            const errorCode = report.tipo_error;
+            let bgColor = '';
+
+            // Determine background color based on error family
+            if (errorCode.startsWith('4')) {
+                bgColor = 'bg-warning';
+            } else if (errorCode.startsWith('5')) {
+                bgColor = 'bg-danger text-white';
+            }
+
+            const fecha = new Date(report.fecha_reporte).toLocaleString('es-MX');
+
+            html += `
+                <div class="col-md-6 mb-3">
+                    <div class="card ${bgColor}">
+                        <div class="card-body">
+                            <h5 class="card-title">${report.titulo}</h5>
+                            <p class="card-text"><strong>Tipo:</strong> ${report.tipo_error}</p>
+                            <p class="card-text"><strong>Descripción:</strong> ${report.descripcion}</p>
+                            <p class="card-text"><strong>URL:</strong> <a href="${report.url}" class="text-decoration-none">${report.url}</a></p>
+                            <p class="card-text"><strong>Método:</strong> ${report.metodo_http || 'N/A'}</p>
+                            ${report.ip_cliente ? `<p class="card-text"><strong>IP:</strong> ${report.ip_cliente}</p>` : ''}
+                            <p class="card-text"><small>Fecha: ${fecha}</small></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    // Handle form submission
+    document.getElementById('errorReportForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+        const messageContainer = document.getElementById('messageContainer');
+        // AQUIIIIII
+        fetch('/reportes-error/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                messageContainer.innerHTML = `
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        ${data.mensaje}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+
+                // Reset form
+                document.getElementById('errorReportForm').reset();
+
+                // Reload reports
+                loadReports();
+            } else {
+                let errorMessages = '<ul>';
+                for (const [field, errors] of Object.entries(data.errors)) {
+                    errors.forEach(error => {
+                        errorMessages += `<li>${field}: ${error}</li>`;
+                    });
+                }
+                errorMessages += '</ul>';
+
+                messageContainer.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>${data.mensaje}</strong>
+                        ${errorMessages}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            messageContainer.innerHTML = `
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Error al procesar la solicitud
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        });
+    });
+</script>
+{% endblock %}

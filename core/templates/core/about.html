@@ -1,0 +1,116 @@
+{% extends 'core/index.html' %}
+{% load static %}
+
+{% block title %}Alan Canchola | CV{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'core/styles/cv.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cv-container">
+    <!-- Header / Hero Section -->
+    <header class="cv-header cv-animate-fade-in">
+        <img src="{% static 'core/assets/profile.jpg' %}" alt="Alan Yahir Aguilar" class="cv-profile-img">
+        <div class="cv-header-content">
+            <h1 class="cv-name">Alan Yahir Canchola Aguilar</h1>
+            <div class="cv-role">Ingeniero de Software</div>
+            <p class="cv-objective">
+                Desarrollador de software con experiencia principal en desarrollo backend, integración de bases de datos y la comunicación fluido con el frontend. Dedicado a construir soluciones eficientes y escalables.
+            </p>
+        </div>
+    </header>
+
+    <!-- Skills Section -->
+    <section class="cv-section cv-animate-fade-in" style="animation-delay: 0.1s;">
+        <h2 class="cv-section-title">Habilidades Técnicas</h2>
+        <div class="cv-skills-grid">
+            <span class="cv-skill-tag">Spring Boot</span>
+            <span class="cv-skill-tag">React Native</span>
+            <span class="cv-skill-tag">React</span>
+            <span class="cv-skill-tag">Node.js</span>
+            <span class="cv-skill-tag">HTML5</span>
+            <span class="cv-skill-tag">JavaScript</span>
+            <span class="cv-skill-tag">Java</span>
+            <span class="cv-skill-tag">MySQL</span>
+            <span class="cv-skill-tag">MongoDB</span>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="cv-section cv-animate-fade-in" style="animation-delay: 0.2s;">
+        <h2 class="cv-section-title">Experiencia Laboral</h2>
+        
+        <div class="cv-experience-item">
+            <div class="cv-job-header">
+                <h3>Sistema de Gestión de Cursos</h3>
+                <span class="cv-company">EduHubPro</span>
+            </div>
+            <span class="cv-date">Ene 2025 - Abr 2025</span>
+            <div class="cv-job-desc">
+                <ul>
+                    <li>Desarrollo de un sistema de gestión bibliotecaria web que permite búsquedas y préstamos de libros.</li>
+                    <li>Implementación de paneles administrativos para gestión eficiente de catálogo, usuarios y préstamos.</li>
+                    <li>Optimización de procesos internos para ofrecer una experiencia de usuario moderna y veloz.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cv-experience-item">
+            <div class="cv-job-header">
+                <h3>Sistema de Comercio Electrónico</h3>
+                <span class="cv-company">MANOS MEXICANAS</span>
+            </div>
+            <span class="cv-date">May 2024 - Ago 2024</span>
+            <div class="cv-job-desc">
+                <ul>
+                    <li>Desarrollo de plataforma e-commerce para la promoción y venta de artesanías mexicanas.</li>
+                    <li>Creación de experiencias de navegación intuitivas para facilitar la compra de productos únicos.</li>
+                    <li>Implementación de herramientas para vendedores: gestión de inventario, ventas y exhibición de productos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Languages Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <!-- Education -->
+        <section class="cv-section cv-animate-fade-in" style="animation-delay: 0.3s;">
+            <h2 class="cv-section-title">Educación</h2>
+            <div class="cv-education-card">
+                <span class="cv-education-degree">TSU en Desarrollo de Software Multiplataforma</span>
+                <span class="cv-education-school">Universidad Tecnológica Emiliano Zapata</span>
+                <span class="cv-date">Sep 2023 - Ago 2025</span>
+            </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="cv-section cv-animate-fade-in" style="animation-delay: 0.4s;">
+            <h2 class="cv-section-title">Idiomas</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                    <strong>Español</strong>
+                    <span style="color: var(--cv-text-secondary);">Nativo</span>
+                </li>
+                <li style="display: flex; justify-content: space-between;">
+                    <strong>Inglés</strong>
+                    <span style="color: var(--cv-text-secondary);">Básico / Técnico</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+    
+    <!-- References (Optional/Clean) -->
+    <section class="cv-section cv-animate-fade-in" style="animation-delay: 0.5s;">
+        <h2 class="cv-section-title">Referencia</h2>
+        <div>
+            <div style="font-weight: 600;">Dr. Hugo Omar Alejandres Sánchez</div>
+            <div style="color: var(--cv-text-secondary); font-size: 0.9rem;">
+                Coordinador de Ingeniería en Desarrollo y Gestión de Software - UTEZ
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
